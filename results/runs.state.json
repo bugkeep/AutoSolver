@@ -1,0 +1,16 @@
+{
+  "generation": 3,
+  "elapsed_seconds": 1.0,
+  "budget_remaining_seconds": 299.0,
+  "total_llm_calls": 0,
+  "total_compile_errors": 0,
+  "total_validation_failures": 0,
+  "population_size": 5,
+  "history_size": 8,
+  "improvements": 0,
+  "best_solver": {
+    "name": "seed_solvers.local_search",
+    "accepted": 5,
+    "score": 6.0
+  }
+}

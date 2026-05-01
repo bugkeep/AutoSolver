@@ -1,0 +1,30 @@
+# 大规模压力测试——10000 骑手，Anthropic Claude 驱动
+# 运行: python main.py run --config configs/large_stress.yaml
+
+solver:
+  default: "seed_solvers.greedy_single"
+  time_limit_per_case: 30.0                # 大规模用例需要更多时间
+
+evolution:
+  max_generations: 5                       # 5 代演化
+  population_size: 2
+  time_budget_minutes: 60                  # 1 小时总预算
+  dry_run: false
+
+evaluation:
+  cases_dir: "eval_cases"
+  subsets: ["large"]                       # 只跑大规模用例
+  stress_test: false
+
+sandbox:
+  timeout_seconds: 60                      # 沙箱超时时间加长
+  max_output_bytes: 5242880                 # 增大输出限制，避免大规模解被截断
+
+baseline_guard:
+  min_accepted_count: 0
+  max_degradation_percent: 30              # 大规模下放宽退化限制
+
+logging:
+  level: "DEBUG"
+  log_dir: "results/logs"
+  save_prompts: true

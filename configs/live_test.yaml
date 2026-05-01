@@ -1,0 +1,30 @@
+# Live 测试——Anthropic Claude (DeepSeek 端点) + 大规模用例
+# 运行: python main.py run --config configs/live_test.yaml
+
+solver:
+  default: "seed_solvers.greedy_single"
+  time_limit_per_case: 30.0
+
+evolution:
+  max_generations: 3
+  population_size: 1
+  time_budget_minutes: 30
+  dry_run: false
+
+evaluation:
+  cases_dir: "eval_cases"
+  subsets: ["large"]
+  stress_test: false
+
+sandbox:
+  timeout_seconds: 60
+  max_output_bytes: 5242880
+
+baseline_guard:
+  min_accepted_count: 0
+  max_degradation_percent: 30
+
+logging:
+  level: "DEBUG"
+  log_dir: "results/logs"
+  save_prompts: true

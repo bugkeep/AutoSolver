@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Environment
+.env
+.venv/
+venv/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Results (keep directory, ignore contents)
+results/runs.jsonl
+results/prompts/*
+results/logs/*
+results/strategy_notes.md
+
+# Claude
+.claude/
+
+# Generated
+generated_solvers/
+proof_assets/

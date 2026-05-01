@@ -1,0 +1,84 @@
+# ============================================================
+# AutoSolver-Evolve API 与模型配置
+# ============================================================
+# 此文件集中管理所有 LLM provider 的连接信息和模型设置。
+# 建议将此文件加入 .gitignore，避免泄露 API key。
+
+# ----------------------------------------------------------
+# Provider 配置
+# ----------------------------------------------------------
+# 每个 provider 可以配多个模型（按任务类型选用）
+# api_key 优先读此文件，为空时fallback到环境变量
+# ----------------------------------------------------------
+
+providers:
+
+  # Anthropic Claude 系列（通过 Anthropic SDK / 兼容端点）
+  anthropic:
+    api_key: ""                            # 为空则读 ANTHROPIC_API_KEY / ANTHROPIC_AUTH_TOKEN 环境变量
+    base_url: ""                           # 为空则读 ANTHROPIC_BASE_URL 环境变量
+    max_tokens: 16384                      # 思考模型需要更大的输出空间
+    temperature: 0.7
+    models:
+      default: "deepseek-v4-flash"          # 主模型（非思考模型，适合代码生成）
+      cheap: "deepseek-v4-flash"            # 修复/反思用
+
+  # OpenAI 系列 / 兼容接口
+  openai:
+    api_key: ""                            # 为空则读 OPENAI_API_KEY 环境变量
+    base_url: ""                           # 默认官方 API，可改为代理或 vLLM 地址
+    models:
+      default: "gpt-4o"
+      cheap: "gpt-4o-mini"
+
+  # 本地 Ollama（DeepSeek-R1 / Qwen 等开源模型）
+  # 注意：7B 模型在 CPU 上约 7-8 tok/s，生成完整 solver 需 3-5 分钟
+  ollama:
+    api_key: "ollama"
+    base_url: "http://localhost:11434/v1"
+    max_tokens: 4096                       # 加大到 4096 避免截断（完整 solver ~1-3K tokens）
+    temperature: 0.7
+    models:
+      default: "deepseek-r1:7b"            # DeepSeek-R1 7B（推理模型，质量高但慢）
+      cheap: "qwen2.5:0.5b"               # 快速备选（0.5B，~50 tok/s，测试用）
+
+# ----------------------------------------------------------
+# 任务路由策略
+# ----------------------------------------------------------
+# 指定每种任务类型使用的 provider 和 model 级别
+# model 级别: "default" 用该 provider 的 models.default
+#            "cheap"   用该 provider 的 models.cheap
+# ----------------------------------------------------------
+task_routing:
+  mutate:                                  # 代码变异——核心任务
+    provider: "anthropic"
+    model_level: "default"
+  repair_compile:                          # 编译修复——简单任务
+    provider: "anthropic"
+    model_level: "cheap"
+  repair_validation:                       # 验证修复——简单任务
+    provider: "anthropic"
+    model_level: "cheap"
+  reflect:                                 # 反思分析
+    provider: "anthropic"
+    model_level: "cheap"
+  summarize:                               # 求解器总结
+    provider: "anthropic"
+    model_level: "cheap"
+
+# ----------------------------------------------------------
+# 备选链（当前 provider 不可用时依次尝试）
+# ----------------------------------------------------------
+fallback_chain:
+  - provider: "ollama"
+    model_level: "default"
+  - provider: "openai"
+    model_level: "default"
+
+# ----------------------------------------------------------
+# 全局 LLM 参数
+# ----------------------------------------------------------
+defaults:
+  temperature: 0.7
+  max_tokens: 4096
+  timeout_seconds: 60

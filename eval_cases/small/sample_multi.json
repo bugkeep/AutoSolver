@@ -1,0 +1,21 @@
+{
+  "orders": [
+    {"id": "o1"},
+    {"id": "o2"},
+    {"id": "o3"}
+  ],
+  "riders": [
+    {"id": "r1"},
+    {"id": "r2"}
+  ],
+  "pair_scores": [
+    {"order_id": "o1", "rider_id": "r1", "score": 2.0, "accept_prob": 0.9},
+    {"order_id": "o1", "rider_id": "r2", "score": 1.0, "accept_prob": 0.6},
+    {"order_id": "o2", "rider_id": "r1", "score": 3.0, "accept_prob": 0.8},
+    {"order_id": "o2", "rider_id": "r2", "score": 1.0, "accept_prob": 0.7},
+    {"order_id": "o3", "rider_id": "r1", "score": 1.0, "accept_prob": 0.5},
+    {"order_id": "o3", "rider_id": "r2", "score": 2.0, "accept_prob": 0.4}
+  ],
+  "max_riders_per_order": 2,
+  "max_orders_per_rider": 2
+}

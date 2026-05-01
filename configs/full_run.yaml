@@ -1,0 +1,45 @@
+# 正式运行配置——完整的演化流程
+
+solver:
+  default: "seed_solvers.local_search"
+  time_limit_per_case: 10.0
+
+evolution:
+  max_generations: 20
+  population_size: 5
+  time_budget_minutes: 120
+  dry_run: false
+
+llm:
+  provider: "anthropic"
+  model: "claude-sonnet-4-6"
+  temperature: 0.7
+  max_tokens: 4096
+
+  fallback:
+    - provider: "openai"
+      model: "gpt-4o"
+      temperature: 0.7
+      max_tokens: 4096
+    - provider: "ollama"
+      model: "qwen3:latest"
+      temperature: 0.7
+      max_tokens: 4096
+
+evaluation:
+  cases_dir: "eval_cases"
+  subsets: ["small", "medium", "large"]
+  stress_test: true
+
+sandbox:
+  timeout_seconds: 15
+  max_output_bytes: 5242880
+
+baseline_guard:
+  min_accepted_count: 1
+  max_degradation_percent: 10
+
+logging:
+  level: "INFO"
+  log_dir: "results/logs"
+  save_prompts: true

@@ -1,0 +1,52 @@
+# AutoSolver-Evolve 默认配置
+# 运行: python main.py --config configs/default.yaml
+
+# --- 求解器配置 ---
+solver:
+  default: "seed_solvers.greedy_single"   # 默认求解器
+  time_limit_per_case: 5.0                 # 每个用例的时间限制（秒）
+
+# --- 演化配置 ---
+evolution:
+  max_generations: 10                      # 最大演化代数
+  population_size: 3                       # 每代保留的求解器数量
+  time_budget_minutes: 30                  # 总时间预算（分钟）
+  dry_run: false                           # true 时跳过 LLM 调用
+
+# --- LLM 配置 ---
+llm:
+  provider: "anthropic"                    # anthropic | openai | ollama
+  model: "claude-sonnet-4-6"              # 模型名称
+  temperature: 0.7
+  max_tokens: 4096
+  # api_key: ""                            # 优先读环境变量 ANTHROPIC_API_KEY
+  # base_url: ""                           # openai/ollama 时使用
+
+  # 备选模型——当主模型不可用时自动切换
+  fallback:
+    - provider: "openai"
+      model: "gpt-4o"
+      temperature: 0.7
+      max_tokens: 4096
+
+# --- 评测配置 ---
+evaluation:
+  cases_dir: "eval_cases"                  # 评测用例根目录
+  subsets: ["small", "medium"]             # 每轮评测使用的子集
+  stress_test: false                       # 是否运行 stress 用例
+
+# --- 沙箱配置 ---
+sandbox:
+  timeout_seconds: 10                      # 单次执行超时
+  max_output_bytes: 10240                  # 最大输出字节数
+
+# --- 基线保护 ---
+baseline_guard:
+  min_accepted_count: 0                    # 最低可接受的订单数（0=不限制）
+  max_degradation_percent: 20              # 允许的分数最大退化百分比
+
+# --- 日志 ---
+logging:
+  level: "INFO"                            # DEBUG | INFO | WARNING | ERROR
+  log_dir: "results/logs"
+  save_prompts: true                       # 是否保存 LLM 提示词

@@ -1,0 +1,133 @@
+{
+  "orders": [
+    {
+      "id": "o1"
+    },
+    {
+      "id": "o2"
+    },
+    {
+      "id": "o3"
+    },
+    {
+      "id": "o4"
+    },
+    {
+      "id": "o5"
+    },
+    {
+      "id": "o6"
+    },
+    {
+      "id": "o7"
+    },
+    {
+      "id": "o8"
+    },
+    {
+      "id": "o9"
+    },
+    {
+      "id": "o10"
+    }
+  ],
+  "riders": [
+    {
+      "id": "r1"
+    },
+    {
+      "id": "r2"
+    },
+    {
+      "id": "r3"
+    },
+    {
+      "id": "r4"
+    },
+    {
+      "id": "r5"
+    }
+  ],
+  "pair_scores": [
+    {
+      "order_id": "o1",
+      "rider_id": "r1",
+      "score": 7.7,
+      "accept_prob": 0.47
+    },
+    {
+      "order_id": "o2",
+      "rider_id": "r1",
+      "score": 7.1,
+      "accept_prob": 0.92
+    },
+    {
+      "order_id": "o3",
+      "rider_id": "r5",
+      "score": 4.8,
+      "accept_prob": 0.32
+    },
+    {
+      "order_id": "o4",
+      "rider_id": "r2",
+      "score": 5.5,
+      "accept_prob": 0.32
+    },
+    {
+      "order_id": "o5",
+      "rider_id": "r5",
+      "score": 4.8,
+      "accept_prob": 0.61
+    },
+    {
+      "order_id": "o6",
+      "rider_id": "r1",
+      "score": 7.3,
+      "accept_prob": 0.54
+    },
+    {
+      "order_id": "o6",
+      "rider_id": "r2",
+      "score": 2.4,
+      "accept_prob": 0.97
+    },
+    {
+      "order_id": "o7",
+      "rider_id": "r1",
+      "score": 4.4,
+      "accept_prob": 0.55
+    },
+    {
+      "order_id": "o7",
+      "rider_id": "r5",
+      "score": 4.1,
+      "accept_prob": 0.49
+    },
+    {
+      "order_id": "o8",
+      "rider_id": "r4",
+      "score": 5.8,
+      "accept_prob": 0.98
+    },
+    {
+      "order_id": "o9",
+      "rider_id": "r1",
+      "score": 8.5,
+      "accept_prob": 0.73
+    },
+    {
+      "order_id": "o9",
+      "rider_id": "r3",
+      "score": 8.8,
+      "accept_prob": 0.7
+    },
+    {
+      "order_id": "o10",
+      "rider_id": "r1",
+      "score": 7.0,
+      "accept_prob": 0.84
+    }
+  ],
+  "max_riders_per_order": 1,
+  "max_orders_per_rider": 2
+}

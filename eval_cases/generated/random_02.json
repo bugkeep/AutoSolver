@@ -1,0 +1,214 @@
+{
+  "orders": [
+    {
+      "id": "o1"
+    },
+    {
+      "id": "o2"
+    },
+    {
+      "id": "o3"
+    },
+    {
+      "id": "o4"
+    },
+    {
+      "id": "o5"
+    },
+    {
+      "id": "o6"
+    },
+    {
+      "id": "o7"
+    },
+    {
+      "id": "o8"
+    },
+    {
+      "id": "o9"
+    },
+    {
+      "id": "o10"
+    }
+  ],
+  "riders": [
+    {
+      "id": "r1"
+    },
+    {
+      "id": "r2"
+    },
+    {
+      "id": "r3"
+    },
+    {
+      "id": "r4"
+    }
+  ],
+  "pair_scores": [
+    {
+      "order_id": "o1",
+      "rider_id": "r1",
+      "score": 2.8,
+      "accept_prob": 0.98
+    },
+    {
+      "order_id": "o1",
+      "rider_id": "r3",
+      "score": 7.0,
+      "accept_prob": 0.45
+    },
+    {
+      "order_id": "o1",
+      "rider_id": "r4",
+      "score": 3.6,
+      "accept_prob": 0.78
+    },
+    {
+      "order_id": "o2",
+      "rider_id": "r1",
+      "score": 9.7,
+      "accept_prob": 0.35
+    },
+    {
+      "order_id": "o2",
+      "rider_id": "r2",
+      "score": 1.8,
+      "accept_prob": 0.84
+    },
+    {
+      "order_id": "o2",
+      "rider_id": "r3",
+      "score": 5.2,
+      "accept_prob": 0.53
+    },
+    {
+      "order_id": "o2",
+      "rider_id": "r4",
+      "score": 4.6,
+      "accept_prob": 0.45
+    },
+    {
+      "order_id": "o3",
+      "rider_id": "r1",
+      "score": 3.7,
+      "accept_prob": 0.38
+    },
+    {
+      "order_id": "o3",
+      "rider_id": "r3",
+      "score": 7.0,
+      "accept_prob": 0.92
+    },
+    {
+      "order_id": "o3",
+      "rider_id": "r4",
+      "score": 4.4,
+      "accept_prob": 0.6
+    },
+    {
+      "order_id": "o4",
+      "rider_id": "r1",
+      "score": 7.0,
+      "accept_prob": 0.3
+    },
+    {
+      "order_id": "o4",
+      "rider_id": "r2",
+      "score": 5.8,
+      "accept_prob": 0.54
+    },
+    {
+      "order_id": "o4",
+      "rider_id": "r3",
+      "score": 7.3,
+      "accept_prob": 0.31
+    },
+    {
+      "order_id": "o4",
+      "rider_id": "r4",
+      "score": 2.4,
+      "accept_prob": 0.32
+    },
+    {
+      "order_id": "o5",
+      "rider_id": "r1",
+      "score": 1.6,
+      "accept_prob": 0.41
+    },
+    {
+      "order_id": "o5",
+      "rider_id": "r2",
+      "score": 7.6,
+      "accept_prob": 0.55
+    },
+    {
+      "order_id": "o5",
+      "rider_id": "r3",
+      "score": 5.3,
+      "accept_prob": 0.65
+    },
+    {
+      "order_id": "o6",
+      "rider_id": "r1",
+      "score": 8.8,
+      "accept_prob": 0.78
+    },
+    {
+      "order_id": "o6",
+      "rider_id": "r2",
+      "score": 1.1,
+      "accept_prob": 0.36
+    },
+    {
+      "order_id": "o6",
+      "rider_id": "r3",
+      "score": 4.1,
+      "accept_prob": 0.96
+    },
+    {
+      "order_id": "o7",
+      "rider_id": "r2",
+      "score": 7.4,
+      "accept_prob": 0.84
+    },
+    {
+      "order_id": "o8",
+      "rider_id": "r1",
+      "score": 2.6,
+      "accept_prob": 0.85
+    },
+    {
+      "order_id": "o8",
+      "rider_id": "r4",
+      "score": 9.0,
+      "accept_prob": 0.4
+    },
+    {
+      "order_id": "o9",
+      "rider_id": "r3",
+      "score": 1.6,
+      "accept_prob": 0.68
+    },
+    {
+      "order_id": "o9",
+      "rider_id": "r4",
+      "score": 4.2,
+      "accept_prob": 0.34
+    },
+    {
+      "order_id": "o10",
+      "rider_id": "r1",
+      "score": 8.4,
+      "accept_prob": 0.36
+    },
+    {
+      "order_id": "o10",
+      "rider_id": "r3",
+      "score": 2.8,
+      "accept_prob": 0.38
+    }
+  ],
+  "max_riders_per_order": 1,
+  "max_orders_per_rider": 2
+}

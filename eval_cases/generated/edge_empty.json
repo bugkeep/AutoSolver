@@ -1,0 +1,7 @@
+{
+  "orders": [],
+  "riders": [],
+  "pair_scores": [],
+  "max_riders_per_order": 1,
+  "max_orders_per_rider": 1
+}

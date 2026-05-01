@@ -1,0 +1,35 @@
+# 调试配置——适合开发阶段快速验证
+
+solver:
+  default: "seed_solvers.greedy_single"
+  time_limit_per_case: 2.0
+
+evolution:
+  max_generations: 3
+  population_size: 1
+  time_budget_minutes: 5
+  dry_run: true
+
+llm:
+  provider: "anthropic"
+  model: "claude-haiku-4-5"
+  temperature: 0.5
+  max_tokens: 2048
+
+evaluation:
+  cases_dir: "eval_cases"
+  subsets: ["small"]
+  stress_test: false
+
+sandbox:
+  timeout_seconds: 5
+  max_output_bytes: 4096
+
+baseline_guard:
+  min_accepted_count: 0
+  max_degradation_percent: 50
+
+logging:
+  level: "DEBUG"
+  log_dir: "results/logs"
+  save_prompts: true
